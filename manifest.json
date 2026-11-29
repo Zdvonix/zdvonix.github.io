@@ -1,0 +1,16 @@
+{
+  "name": "Zdvonix",
+  "short_name": "Zdvonix",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "Source/avatar.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
