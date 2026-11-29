@@ -1,93 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Profile</title>
-    <link rel="icon" href="assets/favicon.png" />
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body>
-
-    <!-- Entry screen — first thing visible on load -->
-    <div id="entry-screen">
-      <div id="entry-symbol"></div>
-    </div>
-
-    <div id="main-content">
-
-      <!-- Hidden SVG filter for the name interference effect.
-           JS changes the seed every 40ms to animate it. -->
-      <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <filter id="name-filter" x="-10%" y="-20%" width="120%" height="140%">
-            <feTurbulence id="name-turb" type="turbulence"
-              baseFrequency="0.008 1.1" numOctaves="1" seed="1" result="noise" />
-            <feDisplacementMap id="name-disp"
-              in="SourceGraphic" in2="noise" scale="6"
-              xChannelSelector="R" yChannelSelector="G" />
-          </filter>
-        </defs>
-      </svg>
-
-      <!-- Background video — starts (with audio) on entry click -->
-      <video id="bg-video" muted loop playsinline>
-        <source id="bg-video-source" src="" type="video/mp4" />
-      </video>
-
-      <!-- Background particles canvas -->
-      <canvas id="bg-canvas"></canvas>
-
-      <!-- Volume toggle button -->
-      <button id="volume-btn" aria-label="Toggle sound">🔊</button>
-
-      <!-- Profile card -->
-      <div id="profile-card">
-
-        <!-- Section 1: avatar + name + status -->
-        <div id="profile-main">
-          <div id="avatar-wrapper">
-            <img id="avatar" src="" alt="avatar" />
-            <img id="avatar-decoration" src="" alt="" />
-          </div>
-          <div id="profile-info">
-            <div id="profile-name">
-              <div id="name-row">
-                <div class="name-wrapper">
-                  <span id="name-text"></span>
-                  <span class="name-tooltip" id="name-tooltip"></span>
+<head>
+    <meta name="color-scheme" content="dark">
+    <meta name="darkreader-lock">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        html, body { background-color: #000000; }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>Website</title>
+    <link rel="icon" type="image/png" href="Source/avatar.jpg">
+</head>
+<body>
+    <canvas id="particles"></canvas>
+    <div class="screen-invert-wave" id="invert-wave"></div>
+    <div class="main_div">  
+        <div class="sub-5-div">
+            <div class="power-error-msg" id="power-error-msg"></div>
+            <div class="dynamic-island" id="dynamic-island">
+                <div class="island-volume">
+                    <span class="island-vol-icon" id="island-vol-icon">🔊</span>
+                    <div class="island-vol-track">
+                        <div class="island-vol-fill" id="island-vol-fill"></div>
+                    </div>
                 </div>
-                <div id="badges"></div>
-              </div>
+                <div class="island-camera">
+                    <div class="island-camera-center"></div>
+                </div>
             </div>
-            <p id="profile-status"></p>
-          </div>
-        </div>
-
-        <!-- Section 2: Discord presence (static, edit in config.js) -->
-        <div id="discord-presence">
-          <div id="discord-avatar-wrapper">
-            <img id="discord-avatar" src="" alt="discord avatar" />
-            <img id="discord-status-icon" src="" alt="" />
-          </div>
-          <div id="discord-info">
-            <span id="discord-username"></span>
-            <span id="discord-activity"></span>
-          </div>
-        </div>
-
-        <!-- Section 3: social links (generated from config.js) -->
-        <div id="social-links"></div>
-
-      </div>
-
+            <video id="card-video" class="card-bg-video" muted playsinline>
+                <source src="Source/bgvideo.mp4" type="video/mp4">
+            </video>
+            <div>
+                <img src="Source/avatar.jpg" alt="" class="avatar">
+            </div>
+            <div class="text-block">
+                <h1>Zdvonix</h1>
+                <p id="bio-text">~$> They say death takes you to a better place but i doubt it</p>
+            </div>
+            <div class="mid_div">
+                <canvas id="visualizer"></canvas>
+                <div class="music-player">
+                    <audio id="audio-player" preload="metadata"></audio>
+                    <div class="player-main">
+                        <img src="Source/avatar2.png" alt="Cover" class="track-cover" id="track-cover">
+            
+                        <div class="track-details">
+                            <div class="track-titles">
+                                <span class="track-name" id="track-name">Track 1</span>
+                                <span class="track-artist" id="track-artist">Zdvonix</span>
+                            </div>
+                            <div class="progress-wrapper">
+                                <span class="time-text" id="current-time">0:00</span>
+                                <input type="range" id="progress-bar" class="player-range" value="0" min="0" max="100" step="0.1">
+                                <span class="time-text" id="duration">0:00</span>
+                            </div>
+                        </div>
+                        <div class="player-controls">
+                            <button class="ctrl-btn" id="prev-btn" title="Назад">⏮</button>
+                            <button class="ctrl-btn play-btn" id="play-btn" title="Старт/Пауза">▶</button>
+                            <button class="ctrl-btn" id="next-btn" title="Вперёд">⏭</button>
+                        </div>
+                    </div>
+                    <div class="desktop-volume">
+                        <button class="vol-mute-btn" id="mute-btn" title="Без звука">
+                            <svg id="vol-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <path class="vol-wave-1" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                <path class="vol-wave-2" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                                <line class="vol-mute-line" x1="23" y1="9" x2="17" y2="15" style="display: none;"></line>
+                                <line class="vol-mute-line" x1="17" y1="9" x2="23" y2="15" style="display: none;"></line>
+                            </svg>
+                        </button>
+                        <input type="range" id="volume-slider" class="player-range volume-range" min="0" max="1" step="0.01" value="0.7">
+                    </div>
+                    <div class="playlist-container" id="playlist"></div>
+                </div>
+            </div>
+            <div class="buttons">
+                <a href="https://t.me/Zdvonix" class="icon-btn" data-tooltip="Telegram">
+                    <img src="Source/icons/tg.png" alt="">
+                </a>
+                <a href="#" class="icon-btn" data-tooltip="Discord">
+                    <img src="Source/icons/ds.png" alt="">
+                </a>
+                <a href="https://steamcommunity.com/id/Zdvonix/" class="icon-btn" data-tooltip="Steam Main">
+                    <img src="Source/icons/steam.png" alt="">
+                </a>
+                <a href="https://steamcommunity.com/id/Zdvon1x/" class="icon-btn" data-tooltip="Steam Alt">
+                    <img src="Source/icons/steam.png" alt="">
+                </a>
+                <a href="https://github.com/Zdvonix" class="icon-btn" data-tooltip="GitHub">
+                    <img src="Source/icons/github.png" alt="">
+                </a>
+            </div>
+            <div class="phone-btn action-btn" data-btn="action"></div>
+            <div class="phone-btn vol-up" data-btn="vol-up"></div>
+            <div class="phone-btn vol-down" data-btn="vol-down"></div>
+            <div class="phone-btn power-btn" data-btn="power"></div>
+         </div>
     </div>
-
-    <!-- Cursor sparkle trail canvas — above everything -->
-    <canvas id="cursor-canvas"></canvas>
-
-    <!-- config.js must load before script.js -->
-    <script src="js/config.js"></script>
-    <script src="js/script.js"></script>
-  </body>
+    <script src="./script.js"></script>
+</body>
 </html>
