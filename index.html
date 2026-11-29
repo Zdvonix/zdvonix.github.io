@@ -48,7 +48,6 @@
                     <audio id="audio-player" preload="metadata"></audio>
                     <div class="player-main">
                         <img src="Source/avatar2.png" alt="Cover" class="track-cover" id="track-cover">
-            
                         <div class="track-details">
                             <div class="track-titles">
                                 <span class="track-name" id="track-name">Track 1</span>
@@ -61,13 +60,20 @@
                             </div>
                         </div>
                         <div class="player-controls">
-                            <button class="ctrl-btn" id="prev-btn" title="Назад">⏮</button>
-                            <button class="ctrl-btn play-btn" id="play-btn" title="Старт/Пауза">▶</button>
-                            <button class="ctrl-btn" id="next-btn" title="Вперёд">⏭</button>
+                            <button class="ctrl-btn" id="prev-btn" title="Back">
+                                <img src="Source/icons/back.png" alt="Back">
+                            </button>
+                            <button class="ctrl-btn play-btn" id="play-btn" title="Start/Stop">
+                                <img src="Source/icons/play.png" alt="Play" id="play-pause-icon">
+                            </button>
+
+                            <button class="ctrl-btn" id="next-btn" title="Next">
+                                <img src="Source/icons/next.png" alt="Next">
+                            </button>
                         </div>
                     </div>
                     <div class="desktop-volume">
-                        <button class="vol-mute-btn" id="mute-btn" title="Без звука">
+                        <button class="vol-mute-btn" id="mute-btn" title="Mute">
                             <svg id="vol-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                                 <path class="vol-wave-1" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>

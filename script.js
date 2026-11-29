@@ -316,7 +316,7 @@ function triggerSystemShutdown(infiniteMode = false) {
                 cardVideo.loop = infiniteMode;
                 cardVideo.currentTime = 0;
                 cardVideo.classList.add('playing');
-                cardVideo.play().catch((err) => console.warn('Видео не запустилось:', err));
+                cardVideo.play().catch((err) => console.warn('Video not started:', err));
             }
 
             if (!infiniteMode) {
@@ -497,16 +497,19 @@ function playTrack() {
 
     audioPlayer.play().then(() => {
         isPlaying = true;
-        playBtn.textContent = '⏸';
-    }).catch(err => console.warn('Автозапуск заблокирован:', err));
+        const icon = document.getElementById('play-pause-icon');
+        if (icon) icon.src = 'Source/icons/pause.png';
+    }).catch(err => console.warn('Autostart blocked:', err));
 }
 
 function pauseTrack() {
     if (!audioPlayer) return;
     audioPlayer.pause();
     isPlaying = false;
-    playBtn.textContent = '▶';
+    const icon = document.getElementById('play-pause-icon');
+    if (icon) icon.src = 'Source/icons/play.png';
 }
+
 
 if (playBtn) {
     playBtn.addEventListener('click', () => {
@@ -755,7 +758,7 @@ function initAudioVisualizer() {
         dataArray = new Uint8Array(analyser.frequencyBinCount);
         isAudioApiConnected = true;
     } catch (err) {
-        console.warn('Web Audio API недоступен локально, включен резервный режим:', err);
+        console.warn('Web Audio API reserve:', err);
         useFallbackVisualizer = true;
     }
 }

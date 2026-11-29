@@ -241,6 +241,19 @@ input[type="range"].volume-range {
 .icon-btn.tooltip-open img {
     filter: invert(1);
 }
+.ctrl-btn img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    filter: invert(1);
+    pointer-events: none;
+}
+
+.play-btn img {
+    width: 18px;
+    height: 18px;
+}
+
 /* ------------------------- JS -------------------------- */
 #particles {
     position: fixed;
@@ -251,7 +264,7 @@ input[type="range"].volume-range {
     pointer-events: none;
     z-index: 9999;
 }
-/* ----------------------- ACTION BUTTON INVERT (ИНВЕРСИЯ ТЕЛЕФОНА И СНЕГА) ----------------------- */
+/* ----------------------- ACTION BUTTON INVERT ----------------------- */
 .screen-invert-wave {
     position: fixed;
     inset: 0;
