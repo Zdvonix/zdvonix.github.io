@@ -498,7 +498,7 @@ function playTrack() {
     audioPlayer.play().then(() => {
         isPlaying = true;
         const icon = document.getElementById('play-pause-icon');
-        if (icon) icon.src = 'Source/icons/pause.png';
+        if (icon) icon.src = 'icons/pause.png';
     }).catch(err => console.warn('Autostart blocked:', err));
 }
 
@@ -507,7 +507,7 @@ function pauseTrack() {
     audioPlayer.pause();
     isPlaying = false;
     const icon = document.getElementById('play-pause-icon');
-    if (icon) icon.src = 'Source/icons/play.png';
+    if (icon) icon.src = 'icons/play.png';
 }
 
 
