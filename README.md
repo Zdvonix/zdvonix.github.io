@@ -40,5 +40,17 @@
   <img src="Source/preview/mobile.png" width="28%" />
 </div>
 
+### Icon test
+
+<div align="center">
+  <img src="Source/icons/play.png" alt="Not Found" width="35px" height="35px"/>
+  <img src="Source/icons/back.png" alt="Not Found" width="35px" height="35px"/>
+  <img src="Source/icons/next.png" alt="Not Found" width="35px" height="35px"/>
+  <img src="Source/icons/pause.png" alt="Not Found" width="35px" height="35px"/>
+  <img src="Source/icons/discord.png" alt="Not Found" width="35px" height="35px"/>
+  <img src="Source/icons/tg.png" alt="Not Found" width="35px" height="35px"/>
+  <img src="Source/icons/steam.png" alt="Not Found" width="35px" height="35px"/>
+  <img src="Source/icons/github.png" alt="Not Found" width="35px" height="35px"/>
+</div>
 ---
 ```
