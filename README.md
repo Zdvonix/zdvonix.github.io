@@ -36,8 +36,8 @@
 ### Preview
 
 <div align="center">
-  <img src="Source/Preview/desktop.png" width="64%" />
-  <img src="Source/Preview/mobile.png" width="28%" />
+  <img src="Source/preview/desktop.png" width="64%" />
+  <img src="Source/preview/mobile.png" width="28%" />
 </div>
 
 ---
