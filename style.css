@@ -28,10 +28,15 @@ body {
     position: relative;
     width: 100%;
     height: 100vh;
+    height: 100dvh; /* Подстраивается под реальную видимую высоту экрана на мобилке */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
 }
+
 .sub-5-div {
     transition: box-shadow 0.8s ease, border-color 0.8s ease;
     position: relative;
@@ -107,39 +112,111 @@ body {
 }
 /* ----------------------- VOLUME (DESKTOP) ----------------------- */
 .desktop-volume {
+    position: absolute;
+    top: 30px;
+    right: 36px;
+    z-index: 50;
+
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-left: 6px;
-    padding-left: 12px;
-    border-left: 1px solid rgba(255, 255, 255, 0.15);
-    flex-shrink: 0;
     width: auto;
+    max-width: 140px;
+    background: #000000;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 6px 8px;
+    color: #ffffff;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
 }
+.vol-mute-btn img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    filter: invert(1);
+    display: block;
+    pointer-events: none;
+}
+.desktop-volume:hover {
+    border-color: #ffffff;
+}
+.desktop-volume::before {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    z-index: -1;
+}
+
 .vol-mute-btn {
-    background: transparent;
+    background: none;
     border: none;
-    color: rgba(255, 255, 255, 0.75);
-    width: 24px;
-    height: 24px;
+    color: #ffffff;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
     padding: 0;
-    transition: color 0.2s ease, filter 0.2s ease, transform 0.2s ease;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
 }
-.vol-mute-btn:hover {
-    color: #ffffff;
-    filter: drop-shadow(0 0 6px #ffffff);
-    transform: scale(1.1);
+input[type="range"].player-range.volume-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 75px !important;
+    height: 12px;
+    opacity: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    pointer-events: none;
+    cursor: pointer;
+    transition: width 0.25s ease, opacity 0.2s ease, margin-left 0.25s ease;
 }
-input[type="range"].volume-range {
-    width: 65px !important;
-    min-width: 65px !important;
-    max-width: 65px !important;
-    flex: none !important;
+
+.desktop-volume:hover input[type="range"].player-range.volume-range,
+.desktop-volume:focus-within input[type="range"].player-range.volume-range,
+input[type="range"].player-range.volume-range:active {
+    width: 75px !important;
+    opacity: 1;
+    margin-left: 8px;
+    pointer-events: auto;
 }
+
+input[type="range"].player-range.volume-range::-webkit-slider-runnable-track {
+    height: 2px;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 2px;
+}
+
+input[type="range"].player-range.volume-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: none;
+    margin-top: -4px;
+}
+
+input[type="range"].player-range.volume-range::-moz-range-track {
+    height: 2px;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 2px;
+}
+
+input[type="range"].player-range.volume-range::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border: none;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: none;
+}
+
 /* ------------------------- TEXT -------------------------- */
 .text-block {
     display: flex;
@@ -168,7 +245,7 @@ input[type="range"].volume-range {
 /* ----------------------- BUTTONS ----------------------- */
 .buttons {
     position: absolute;
-    bottom: 1rem;
+    bottom: 1rem; /* Было margin-bottom: 1rem */
     left: 0;
     width: 100%;
     display: flex;
@@ -253,7 +330,9 @@ input[type="range"].volume-range {
     width: 27px;
     height: 27px;
 }
-
+.separator{
+    display: none;
+}
 /* ------------------------- JS -------------------------- */
 #particles {
     position: fixed;
@@ -468,9 +547,10 @@ body.inverted-mode .screen-invert-wave::before {
 /* ------------------------ MOBILE ------------------------- */
 @media (max-width: 800px) {
     .sub-5-div {
+        margin-top: 1.5rem;
         width: 96vw;
-        max-width: 94vw;
-        height: 87vh;
+        max-width: 92vw;
+        height: 83vh;
         padding: 2.6rem 1.2rem 1.1rem 1.2rem;
         border-radius: 75px;
         box-sizing: border-box;
@@ -490,7 +570,8 @@ body.inverted-mode .screen-invert-wave::before {
     .avatar {
         width: 65px; 
         height: 65px;
-        margin-top: 15px;
+        margin-top: 17px;
+
     }
     .text-block {
         grid-column: 1;
@@ -505,18 +586,18 @@ body.inverted-mode .screen-invert-wave::before {
     }
     .text-block h1 {
         align-self: center;
-        font-size: 1rem;
-        margin: 0 0 4px 0;
+        font-size: 1.35rem;
+        margin-top: 0px;
         letter-spacing: 0.5px;
     }
     #bio-text {
         position: static;
         width: 100%;
         margin: 0;
-        font-size: 0.67rem;
+        font-size: 0.83rem;
         line-height: 1.35;
         color: #dddddd;
-        text-wrap: balance;
+        text-wrap: wrap;
         word-break: normal;
         overflow-wrap: break-word;
         min-height: 3.9em;
@@ -542,6 +623,7 @@ body.inverted-mode .screen-invert-wave::before {
         align-items: center;
         gap: 14px;
         padding-top: 2px;
+        margin-bottom: 14px; /* Поднимает иконки выше над полоской separator */
         box-sizing: border-box;
     }
     .icon-btn img {
@@ -662,39 +744,41 @@ body.inverted-mode .screen-invert-wave::before {
         gap: 4px;
     }
     .track-name {
-        font-size: 0.65rem;
+        font-size: 0.82rem;
     }
     .track-artist {
-        font-size: 0.6rem;
+        font-size: 0.72rem;
     }
     .progress-wrapper {
         gap: 5px;
+        width: 17rem;
+        min-width: 10rem;
     }
     .time-text {
         font-size: 0.65rem;
         min-width: 24px;
     }
     .player-controls {
-        gap: 40px;
+        gap: 30px;
         flex-shrink: 0;
         margin-top: 0;
     }
     .ctrl-btn {
-        width: 25px;
-        height: 25px;
+        width: 20px;
+        height: 20px;
         font-size: 0.7rem;
     }
     .ctrl-btn img {
-        width: 16px;
-        height: 16px;
+        width: 12px;
+        height: 12px;
     }
     .play-btn {
-        width: 30px;
-        height: 30px;
-    }
-    .play-btn img {
         width: 20px;
         height: 20px;
+    }
+    .play-btn img {
+        width: 15px;
+        height: 15px;
     }
     .playlist-container {
         display: flex;
@@ -738,9 +822,10 @@ body.inverted-mode .screen-invert-wave::before {
         overflow: hidden;
         text-overflow: ellipsis;
         max-width: 68%;
+        font-size: 0.8rem;
     }
     .playlist-item-artist {
-        font-size: 0.65rem;
+        font-size: 0.8rem;
         color: #888888;
         white-space: nowrap;
     }
@@ -795,20 +880,25 @@ body.inverted-mode .screen-invert-wave::before {
         gap: 6px;
         opacity: 0;
         width: 0;
+        padding-left: 0;
         overflow: hidden;
-        transition: opacity 0.2s ease, width 0.25s ease;
+        box-sizing: border-box;
+        transition: opacity 0.2s ease, width 0.25s ease, padding-left 0.25s ease;
     }
     .island-vol-icon {
-        font-size: 0.7rem;
-        line-height: 1;
-        filter: grayscale(1) brightness(1.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
     }
-    .island-vol-track {
-        flex: 1;
-        height: 4px;
-        background: rgba(255, 255, 255, 0.2);
-        border-radius: 4px;
-        overflow: hidden;
+    .island-vol-icon img {
+        width: 13px;
+        height: 13px;
+        object-fit: contain;
+        filter: invert(1);
+        display: block;
     }
     .island-vol-fill {
         width: 70%;
@@ -819,13 +909,22 @@ body.inverted-mode .screen-invert-wave::before {
         transition: width 0.15s ease;
     }
     .dynamic-island.show-volume {
-        width: 135px;
+        width: 145px;
         border-color: rgba(255, 255, 255, 0.65);
         box-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
     }
+    .island-vol-track {
+        flex: 1;
+        min-width: 0;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+        overflow: hidden;
+    }
     .dynamic-island.show-volume .island-volume {
         opacity: 1;
-        width: 130px;
+        width: 108px; 
+        padding-left: 8px;
     }
     .island-camera {
         flex-shrink: 0;
@@ -904,5 +1003,49 @@ body.inverted-mode .screen-invert-wave::before {
     #visualizer { height: 24%; opacity: 0.28; }
     .track-cover{
         display: none;
+    }
+    .separator {
+        display: flex;
+        position: absolute;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 115px;
+        height: 4px;
+        background-color: rgba(255, 255, 255, 0.75);
+        border-radius: 999px;
+        box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+        z-index: 15;
+        pointer-events: none;
+        transition: opacity 0.25s ease, background-color 0.3s ease;
+    }
+
+}
+.rotate-stub {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #000;
+  color: #fff;
+  font-size: 24px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+@media (orientation: landscape) and (max-height: 600px) {
+    .rotate-stub {
+      display: flex;
+    }
+    body {
+      overflow: hidden;
+    }
+}
+@media (orientation: portrait) and (max-height: 500px) {
+    .rotate-stub {
+      display: flex;
+    }
+    body {
+      overflow: hidden;
     }
 }

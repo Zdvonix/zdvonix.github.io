@@ -170,7 +170,7 @@ animate();
 
 // -------------------- REBOOT --------------------
 const originalBioText = bioElement ? bioElement.innerText : '';
-const weirdChars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン@#$%&*§¶†‡∆Ω≈≠≤≥';
+const weirdChars = '!@#$%^&*_+-=[]{};:<>?,./~|░▒▓█▄▀■□▪▫▬▲▼◄►◊○●◐◑◒◓';
 
 let isSequenceRunning = false;
 let isMobilePoweredOff = false;
@@ -466,7 +466,7 @@ function renderPlaylist() {
         const item = document.createElement('div');
         item.className = `playlist-item ${index === currentTrackIndex ? 'active' : ''}`;
         item.innerHTML = `
-            <span class="playlist-item-title">${index + 1}. ${track.title}</span>
+            <span class="playlist-item-title">${track.title}</span>
             <span class="playlist-item-artist">${track.artist}</span>
         `;
         item.addEventListener('click', () => {
@@ -587,13 +587,17 @@ function updateVolumeUI(vol) {
     if (volumeSlider) {
         volumeSlider.value = currentVolume;
     }
-    const icon = currentVolume === 0 ? '🔇' : currentVolume < 0.5 ? '🔉' : '🔊';
-    if (muteBtn) muteBtn.textContent = icon;
-    if (islandVolIcon) islandVolIcon.textContent = icon;
+const icon = currentVolume === 0 
+    ? '<img src="Source/icons/mute.png" alt="Mute">' 
+    : '<img src="Source/icons/volume.png" alt="Volume">';
 
-    if (islandVolFill) {
-        islandVolFill.style.width = `${currentVolume * 100}%`;
-    }
+if (muteBtn) muteBtn.innerHTML = icon;
+if (islandVolIcon) islandVolIcon.innerHTML = icon;
+
+if (islandVolFill) {
+    islandVolFill.style.width = `${currentVolume * 100}%`;
+}
+
 }
 function showIslandVolume() {
     if (!dynamicIsland || window.innerWidth > 800 || isMobilePoweredOff) return;
@@ -828,3 +832,79 @@ function drawVisualizer() {
 }
 
 drawVisualizer();
+// -------------------- TITLE TYPEWRITER --------------------
+const titlePhrases = [
+    'zdvonix.github.io',
+    '~$> Zdvonix',
+    'C++ developer',
+];
+const idleText = 'ᴢ ᴅ ᴠ ᴏ ɴ ɪ x'; 
+
+let phraseIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+let isPaused = false;
+let cursorVisible = true;
+
+function renderTitle() {
+    const currentPhrase = titlePhrases[phraseIndex];
+    const visibleText = currentPhrase.substring(0, charIndex);
+    if (charIndex === 0) {
+        document.title = idleText;
+        return;
+    }
+
+    const cursor = (!isPaused || cursorVisible) ? '|' : '';
+    document.title = visibleText + cursor;
+}
+setInterval(() => {
+    if (isPaused && charIndex > 0) {
+        cursorVisible = !cursorVisible;
+        renderTitle();
+    }
+}, 450);
+
+function typeTitle() {
+    const currentPhrase = titlePhrases[phraseIndex];
+    if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        isPaused = false;
+        cursorVisible = true;
+        phraseIndex = (phraseIndex + 1) % titlePhrases.length;
+    }
+
+    isPaused = false;
+    cursorVisible = true;
+
+    if (isDeleting) {
+        charIndex--;
+    } else {
+        charIndex++;
+    }
+
+    renderTitle();
+
+    let speed = isDeleting ? 90 : 160;
+
+    if (!isDeleting && charIndex === currentPhrase.length) {
+        isPaused = true;
+        speed = 2500;
+        isDeleting = true;
+    } else if (isDeleting && charIndex === 0) {
+        isPaused = true;
+        speed = 1800;
+    }
+
+    setTimeout(typeTitle, speed);
+}
+
+typeTitle();
+
+function enableMobileFullscreen() {
+    if (window.innerWidth > 800) return;
+    const elem = document.documentElement;
+    if (!document.fullscreenElement && elem.requestFullscreen) {
+        elem.requestFullscreen().catch(() => {});
+    }
+}
+document.addEventListener('click', enableMobileFullscreen, { once: true });
