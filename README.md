@@ -1,6 +1,8 @@
 <div align="center">
-
-  <img src="Source/avatar.jpg" width="110" style="border-radius: 100%;" />
+  <div style="background: black; width: 100%; height: 10rem;>
+    <img src="Source/avatar.jpg" width="110" style="border-radius: 100%;" />
+  </div>
+  
 
   # Zdvonix
 
