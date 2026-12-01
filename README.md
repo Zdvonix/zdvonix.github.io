@@ -1,10 +1,6 @@
 <div align="center">
-  <div style="background: black; width: 100%; height: 10rem;>
-    <img src="Source/avatar.jpg" width="110" style="border-radius: 100%;" />
-  </div>
-  
 
-  # Zdvonix
+  # zdvonix.github.io
 
   Just a dark bio page with a built-in music player, some canvas effects, and an iPhone layout on mobile.
 
