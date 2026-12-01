@@ -242,16 +242,16 @@ input[type="range"].volume-range {
     filter: invert(1);
 }
 .ctrl-btn img {
-    width: 16px;
-    height: 16px;
+    width: 22px;
+    height: 22px;
     object-fit: contain;
     filter: invert(1);
     pointer-events: none;
 }
 
 .play-btn img {
-    width: 18px;
-    height: 18px;
+    width: 27px;
+    height: 27px;
 }
 
 /* ------------------------- JS -------------------------- */
@@ -426,17 +426,17 @@ body.inverted-mode .screen-invert-wave::before {
     transform: scale(1.25);
 }
 .player-controls {
+    margin-top: 2.9rem;
     display: flex;
     align-items: center;
     gap: 10px;
 }
 .ctrl-btn {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.25);
     color: #ffffff;
     width: 38px;
     height: 38px;
-    border-radius: 50%;
+    border: none;
+    background-color: rgba(0, 0, 0, 0);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -445,16 +445,12 @@ body.inverted-mode .screen-invert-wave::before {
     transition: all 0.2s ease;
 }
 .ctrl-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
     transform: scale(1.05);
 }
 .play-btn {
     width: 46px;
     height: 46px;
     font-size: 1.05rem;
-    border-color: #ffffff;
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
 }
 .playlist-container {
     display: none;
@@ -472,9 +468,9 @@ body.inverted-mode .screen-invert-wave::before {
 /* ------------------------ MOBILE ------------------------- */
 @media (max-width: 800px) {
     .sub-5-div {
-        width: 86vw;
-        max-width: 86vw;
-        height: 82vh;
+        width: 96vw;
+        max-width: 94vw;
+        height: 87vh;
         padding: 2.6rem 1.2rem 1.1rem 1.2rem;
         border-radius: 75px;
         box-sizing: border-box;
@@ -492,8 +488,8 @@ body.inverted-mode .screen-invert-wave::before {
         margin-left: 0;
     }
     .avatar {
-        width: 75px;
-        height: 75px;
+        width: 65px; 
+        height: 65px;
         margin-top: 15px;
     }
     .text-block {
@@ -502,13 +498,14 @@ body.inverted-mode .screen-invert-wave::before {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        text-align: left;
+        text-align: center;
         width: 93%;
         padding: 0 4px;
         box-sizing: border-box;
     }
     .text-block h1 {
-        font-size: 1.35rem;
+        align-self: center;
+        font-size: 1rem;
         margin: 0 0 4px 0;
         letter-spacing: 0.5px;
     }
@@ -516,7 +513,7 @@ body.inverted-mode .screen-invert-wave::before {
         position: static;
         width: 100%;
         margin: 0;
-        font-size: 0.82rem;
+        font-size: 0.67rem;
         line-height: 1.35;
         color: #dddddd;
         text-wrap: balance;
@@ -525,10 +522,10 @@ body.inverted-mode .screen-invert-wave::before {
         min-height: 3.9em;
     }
     .mid_div {
-        width: 93%;
+        width: 100%;
         max-width: 100%;
         min-width: 0;
-        height: 85%;
+        height: 90%;
         min-height: 120px;
         margin-bottom: 4px;
         overflow: hidden;
@@ -647,8 +644,11 @@ body.inverted-mode .screen-invert-wave::before {
         height: 100%;
     }
     .player-main {
+        display: flex;
         flex-wrap: nowrap;
+        flex-direction: column;
         align-items: center;
+        text-align: center;
         gap: 8px;
         padding: 0 6px;
         box-sizing: border-box;
@@ -662,10 +662,10 @@ body.inverted-mode .screen-invert-wave::before {
         gap: 4px;
     }
     .track-name {
-        font-size: 0.85rem;
+        font-size: 0.65rem;
     }
     .track-artist {
-        font-size: 0.7rem;
+        font-size: 0.6rem;
     }
     .progress-wrapper {
         gap: 5px;
@@ -675,17 +675,26 @@ body.inverted-mode .screen-invert-wave::before {
         min-width: 24px;
     }
     .player-controls {
-        gap: 4px;
+        gap: 40px;
         flex-shrink: 0;
+        margin-top: 0;
     }
     .ctrl-btn {
-        width: 26px;
-        height: 26px;
+        width: 25px;
+        height: 25px;
         font-size: 0.7rem;
+    }
+    .ctrl-btn img {
+        width: 16px;
+        height: 16px;
     }
     .play-btn {
         width: 30px;
         height: 30px;
+    }
+    .play-btn img {
+        width: 20px;
+        height: 20px;
     }
     .playlist-container {
         display: flex;
@@ -694,7 +703,7 @@ body.inverted-mode .screen-invert-wave::before {
         width: 100%;
         flex: 1;
         overflow-y: auto;
-        padding: 8px 6px 4px 6px;
+        padding: 8px 0px 4px 0px;
         box-sizing: border-box;
         border-top: 1px solid rgba(255, 255, 255, 0.15);
     }
@@ -810,7 +819,7 @@ body.inverted-mode .screen-invert-wave::before {
         transition: width 0.15s ease;
     }
     .dynamic-island.show-volume {
-        width: 175px;
+        width: 135px;
         border-color: rgba(255, 255, 255, 0.65);
         box-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
     }
@@ -893,4 +902,7 @@ body.inverted-mode .screen-invert-wave::before {
         opacity: 1;
     }
     #visualizer { height: 24%; opacity: 0.28; }
+    .track-cover{
+        display: none;
+    }
 }
